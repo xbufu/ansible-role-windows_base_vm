@@ -20,8 +20,8 @@ windows_base_vm_disable_auto_updates: true
 windows_base_vm_sysinternals: true
 windows_base_vm_sysinternals_path: C:\Tools\Sysinternals
 windows_base_vm_sysinternals_shortcuts:   # Start menu entries; empty list skips them
-  - { name: Process Monitor, exe: Procmon64.exe }
-  - { name: Process Explorer, exe: procexp64.exe }
+  - {name: Process Monitor, exe: Procmon64.exe}
+  - {name: Process Explorer, exe: procexp64.exe}
   # ... Autoruns, TCPView, WinObj, VMMap, RAMMap, AccessEnum, AD Explorer, ZoomIt, BgInfo
 windows_base_vm_choco_packages:   # empty list skips Chocolatey
   - 7zip
