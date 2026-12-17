@@ -32,3 +32,28 @@
     name: EulaAccepted
     type: dword
     data: 1
+
+- name: Create the Sysinternals Start menu folder
+  when: windows_base_vm_sysinternals_shortcuts | length > 0
+  ansible.windows.win_file:
+    path: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Sysinternals
+    state: directory
+
+- name: Find the Sysinternals GUI tools
+  when: windows_base_vm_sysinternals_shortcuts | length > 0
+  ansible.windows.win_find:
+    paths: "{{ windows_base_vm_sysinternals_path }}"
+    patterns: "{{ windows_base_vm_sysinternals_shortcuts | map(attribute='exe') | list }}"
+  register: windows_base_vm_sysinternals_tools
+
+- name: Add Sysinternals Start menu shortcuts
+  community.windows.win_shortcut:
+    src: "{{ windows_base_vm_sysinternals_path }}\\{{ item.exe }}"
+    dest: C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Sysinternals\{{ item.name }}.lnk
+    directory: "{{ windows_base_vm_sysinternals_path }}"
+  loop: "{{ windows_base_vm_sysinternals_shortcuts }}"
+  loop_control:
+    label: "{{ item.name }}"
+  when: >-
+    item.exe | lower in
+    (windows_base_vm_sysinternals_tools.files | default([]) | map(attribute='filename') | map('lower') | list)
